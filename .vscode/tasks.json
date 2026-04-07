@@ -1,0 +1,16 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Build CUDA",
+      "type": "shell",
+      "command": "cmd",
+      "args": [
+        "/c",
+        "call setup_env.bat && nvcc 01_vector_add/vector_add.cu -o 01_vector_add/vector_add.exe"
+      ],
+      "group": "build",
+      "problemMatcher": []
+    }
+  ]
+}
