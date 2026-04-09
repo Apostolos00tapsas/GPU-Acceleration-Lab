@@ -41,12 +41,16 @@ One last example added to mesure the performance of Scalar SIMD and GPU approach
 Bellow is the ourcome of vector_add_performance_showcase.exe 
 
 ---
-CPU Scalar:        0.456 ms
-CPU SSE (128):     0.182 ms
-CPU AVX (256):     0.156 ms
-AVX-512:           not supported
-CUDA Kernel:       1.080 ms
-Thrust:            0.651 ms
+```math
+\begin{bmatrix}
+CPU Scalar:       & 0.456 ms \\
+CPU SSE (128):    & 0.182 ms \\
+CPU AVX (256):    & 0.156 ms \\
+AVX-512:          & not supported \\
+CUDA Kernel:      & 1.080 ms \\
+Thrust:           & 0.651 ms \\
+\end{bmatrix}
+```
 ---
 
 ## Important Notes
