@@ -9,7 +9,7 @@ The application was profiled to understand the interaction between the CPU (Host
 ### 1. CUDA API Statistics
 The table below (from our profiling data) highlights that memory management is the primary bottleneck in simple CUDA kernels.
 
-![CUDA API Statistics](./profiling/vector_add_api_stats.png) 
+![CUDA API Statistics](https://github.com/Apostolos00tapsas/GPU-Acceleration-Lab/blob/main/profiling/vector_add_api_stats.png) 
 
 
 * **cudaMalloc Overhead:** As shown in the report, `cudaMalloc` accounts for ~80% of the total API time. This is a one-time cost to initialize the GPU context and allocate global memory.
@@ -18,7 +18,7 @@ The table below (from our profiling data) highlights that memory management is t
 ### 2. Timeline Visualization
 The Nsight Systems timeline provides a visual representation of the execution flow.
 
-![Nsight Systems Timeline](./profiling/vector_add_timeline_screenshot.png)
+![Nsight Systems Timeline](https://github.com/Apostolos00tapsas/GPU-Acceleration-Lab/blob/main/profiling/vector_add_timeline_screenshot.png)
 
 #### Key Observations:
 * **Initial Latency:** The large red block at the start represents the first `cudaMalloc`. In CUDA, the first call to the API often incurs a heavy initialization penalty.
