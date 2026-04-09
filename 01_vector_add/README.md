@@ -40,18 +40,14 @@ nsys profile --stats=true -o profiling/vector_add_timeline --force-overwrite tru
 One last example added to mesure the performance of Scalar SIMD and GPU approach.
 Bellow is the ourcome of vector_add_performance_showcase.exe 
 
----
-```math
-\begin{bmatrix}
-CPU Scalar:       & 0.456 ms \\
-CPU SSE (128):    & 0.182 ms \\
-CPU AVX (256):    & 0.156 ms \\
-AVX-512:          & not supported \\
-CUDA Kernel:      & 1.080 ms \\
-Thrust:           & 0.651 ms \\
-\end{bmatrix}
-```
----
+| Implementation        | Time (ms) |
+|---------------------|----------|
+| `CPU Scalar`          | 0.456    |
+| `CPU SSE (128-bit)`   | 0.182    |
+| `CPU AVX (256-bit)`   | 0.156    |
+| `AVX-512`             | N/A      |
+| `CUDA Kernel`         | 1.080    |
+| `Thrust`              | 0.651    |
 
 ## Important Notes
 compile vector_add.cu 
