@@ -35,3 +35,32 @@ For simple element-wise operations like vector addition:
 To generate the report via command line:
 ```powershell
 nsys profile --stats=true -o profiling/vector_add_timeline --force-overwrite true 01_vector_add/vector_add_updated.exe
+```
+## Extra Scalar vs SIMD vs GPU
+One last example added to mesure the performance of Scalar SIMD and GPU approach.
+Bellow is the ourcome of vector_add_performance_showcase.exe 
+
+---
+CPU Scalar:        0.456 ms
+CPU SSE (128):     0.182 ms
+CPU AVX (256):     0.156 ms
+AVX-512:           not supported
+CUDA Kernel:       1.080 ms
+Thrust:            0.651 ms
+---
+
+## Important Notes
+compile vector_add.cu 
+```bash
+nvcc -O3 -o 01_vector_add/vector_add.exe 01_vector_add/vector_add.cu  
+```
+
+compile vector_add_updated.cu 
+```bash
+nvcc -O3 -o 01_vector_add/vector_add_updated.exe 01_vector_add/vector_add_updated.cu  
+```
+
+compile vector_add_performance_showcase.cu with:
+```bash 
+nvcc -allow-unsupported-compiler -arch=sm_86 -O3 -std=c++17 -Xcompiler "/Zc:preprocessor" -o vector_add_performance_showcase.exe vector_add_performance_showcase.cu
+```
