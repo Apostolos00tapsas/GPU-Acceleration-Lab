@@ -16,8 +16,10 @@ operation: element-wise addition of two float arrays of length N.
 
 ## Preconditions to Build & Run
 ```bash
-sudo apt update
-sudo apt install nvidia-cuda-toolkit
+sudo apt update && sudo apt upgrade -y
+sudo apt install build-essential cmake git -y
+sudo apt install nvidia-cuda-toolkit -y
+
 ```
 ## Build & run
 

@@ -13,6 +13,23 @@ Demonstrates the most important concept in CUDA kernel optimisation:
 | `benchmark_main.cpp` | Unified benchmark comparing all three |
 | `CMakeLists.txt` | Build configuration |
 
+## Preconditions to Build & Run
+```bash
+sudo apt update && sudo apt upgrade -y
+sudo apt install build-essential cmake git -y
+sudo apt install nvidia-cuda-toolkit -y
+```
+## Windows Users
+In Case of Windows System
+1. Open CMD or PowerShell
+2. Type:
+```bash
+wsl --install
+```
+Ubuntu will be installed.
+3. Restart PC.
+4. Execute the bash code of Preconditions to Build & Run
+
 ## Build & run
 
 ```bash
