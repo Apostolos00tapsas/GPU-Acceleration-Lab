@@ -22,14 +22,14 @@ sudo apt install nvidia-cuda-toolkit -y
 ```
 ## Windows Users
 In Case of Windows System
-1. Open CMD or PowerShell
-2. Type:
+* 1. Open CMD or PowerShell
+* 2. Type:
 ```bash
 wsl --install
 ```
 Ubuntu will be installed.
-3. Restart PC.
-4. Execute the bash code of Preconditions to Build & Run
+* 3. Restart PC.
+* 4. Execute the bash code of Preconditions to Build & Run
 
 ## Build & run
 
