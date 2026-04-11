@@ -19,8 +19,18 @@ operation: element-wise addition of two float arrays of length N.
 sudo apt update && sudo apt upgrade -y
 sudo apt install build-essential cmake git -y
 sudo apt install nvidia-cuda-toolkit -y
-
 ```
+## Windows Users
+In Case of Windows System
+1. Open CMD or PowerShell
+2. Type:
+```bash
+wsl --install
+```
+Ubuntu will be installed.
+3. Restart PC.
+4. Execute the bash code of Preconditions to Build & Run
+
 ## Build & run
 
 ```bash
