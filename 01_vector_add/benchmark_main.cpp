@@ -11,7 +11,7 @@
 // Forward declarations (defined in their respective translation units)
 void vector_add_scalar(const float*, const float*, float*, int);
 void vector_add_avx2(const float*, const float*, float*, int);
-float vector_add_cuda(const float*, const float*, float*, int);
+extern "C" float vector_add_cuda(const float* a, const float* b, float* c, int n);
 
 static double time_cpu(void (*fn)(const float*, const float*, float*, int),
                        const float* a, const float* b, float* c, int n, int iters)

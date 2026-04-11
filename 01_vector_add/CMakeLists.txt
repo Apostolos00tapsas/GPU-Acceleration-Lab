@@ -1,4 +1,10 @@
 cmake_minimum_required(VERSION 3.18)
+
+# Define nvcc pathe 
+if(NOT DEFINED CMAKE_CUDA_COMPILER)
+    set(CMAKE_CUDA_COMPILER /usr/bin/nvcc)
+endif()
+
 project(vector_add LANGUAGES CXX CUDA)
 
 set(CMAKE_CXX_STANDARD 17)
@@ -6,7 +12,7 @@ set(CMAKE_CUDA_STANDARD 17)
 
 # Detect GPU architecture — override with: cmake -DCMAKE_CUDA_ARCHITECTURES=86
 if(NOT DEFINED CMAKE_CUDA_ARCHITECTURES)
-  set(CMAKE_CUDA_ARCHITECTURES 75)   # Turing default; adjust for your GPU
+  set(CMAKE_CUDA_ARCHITECTURES 86)   # Turing default; adjust for your GPU
 endif()
 
 # ---- Scalar baseline ----

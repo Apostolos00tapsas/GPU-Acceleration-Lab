@@ -14,10 +14,17 @@ operation: element-wise addition of two float arrays of length N.
 | `benchmark.py` | Python build + run + CSV export wrapper |
 | `CMakeLists.txt` | CMake build file |
 
+## Preconditions to Build & Run
+```bash
+sudo apt update
+sudo apt install nvidia-cuda-toolkit
+```
 ## Build & run
 
 ```bash
+cd 01_vector_add
 mkdir build && cd build
+cmake -S .. -B build -DCMAKE_CUDA_ARCHITECTURES=86
 cmake .. && make -j$(nproc)
 
 # Individual binaries
