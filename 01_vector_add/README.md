@@ -1,66 +1,61 @@
-# GPU Acceleration Lab - Vector Addition Profiling
+# Module 01 — Vector Addition: Scalar vs SIMD vs CUDA
 
-This project implements a CUDA-based vector addition and analyzes its performance using **NVIDIA Nsight Systems**.
+Demonstrates the full parallelism hierarchy on a simple memory-bound
+operation: element-wise addition of two float arrays of length N.
 
-## 📊 Performance Analysis
+## Files
 
-The application was profiled to understand the interaction between the CPU (Host) and GPU (Device). The following insights were derived from the profiling reports.
+| File | Description |
+|------|-------------|
+| `scalar_add.cpp` | Baseline — single-threaded, no vectorisation |
+| `simd_add.cpp` | AVX2 SIMD — 8 floats/instruction via `_mm256_add_ps` |
+| `cuda_add.cu` | CUDA — one thread per element, event-timed |
+| `benchmark_main.cpp` | Unified benchmark combining all three |
+| `benchmark.py` | Python build + run + CSV export wrapper |
+| `CMakeLists.txt` | CMake build file |
 
-### 1. CUDA API Statistics
-The table below (from our profiling data) highlights that memory management is the primary bottleneck in simple CUDA kernels.
+## Build & run
 
-![CUDA API Statistics](https://github.com/Apostolos00tapsas/GPU-Acceleration-Lab/blob/main/profiling/vector_add_api_stats.png) 
-
-
-* **cudaMalloc Overhead:** As shown in the report, `cudaMalloc` accounts for ~80% of the total API time. This is a one-time cost to initialize the GPU context and allocate global memory.
-* **Memory vs. Compute:** `cudaMemcpy` takes significantly more time than the actual kernel execution, confirming that the application is **Memory Bound**.
-
-### 2. Timeline Visualization
-The Nsight Systems timeline provides a visual representation of the execution flow.
-
-![Nsight Systems Timeline](https://github.com/Apostolos00tapsas/GPU-Acceleration-Lab/blob/main/profiling/vector_add_timeline_screenshot.png)
-
-#### Key Observations:
-* **Initial Latency:** The large red block at the start represents the first `cudaMalloc`. In CUDA, the first call to the API often incurs a heavy initialization penalty.
-* **Kernel Execution:** The blue blocks represent the `vectorAddGPU` kernel. For small to medium $N$, the kernel execution time is almost negligible compared to data transfer.
-* **Gaps (Idle Time):** The spaces between the "towers" indicate the time the GPU spends waiting for the CPU to log results and prepare the next iteration ($N$ scaling).
-
-## 🚀 Conclusions
-For simple element-wise operations like vector addition:
-1. The **Data Transfer (PCIe)** is the bottleneck, not the GPU cores.
-2. **Memory Allocation** should be minimized or handled outside of performance-critical loops.
-3. Speedup becomes significant only when $N$ is large enough to amortize the cost of memory transfers.
-
-## 🛠 How to Run Profiling
-To generate the report via command line:
-```powershell
-nsys profile --stats=true -o profiling/vector_add_timeline --force-overwrite true 01_vector_add/vector_add_updated.exe
-```
-## Extra Scalar vs SIMD vs GPU
-One last example added to mesure the performance of Scalar SIMD and GPU approach.
-Bellow is the ourcome of vector_add_performance_showcase.exe 
-
-| Implementation        | Time (ms) |
-|---------------------|----------|
-| `CPU Scalar`          | 0.456    |
-| `CPU SSE (128-bit)`   | 0.182    |
-| `CPU AVX (256-bit)`   | 0.156    |
-| `AVX-512`             | N/A      |
-| `CUDA Kernel`         | 1.080    |
-| `Thrust`              | 0.651    |
-
-## Important Notes
-compile vector_add.cu 
 ```bash
-nvcc -O3 -o 01_vector_add/vector_add.exe 01_vector_add/vector_add.cu  
+mkdir build && cd build
+cmake .. && make -j$(nproc)
+
+# Individual binaries
+./scalar_add 64000000
+./simd_add   64000000
+./cuda_add   64000000
+
+# Combined benchmark
+./benchmark 64000000 5      # N=64M, 5 iterations
+
+# Or via Python
+cd ..
+python3 benchmark.py --n 64000000 --iters 5 --save ../results/vec_add.csv
 ```
 
-compile vector_add_updated.cu 
-```bash
-nvcc -O3 -o 01_vector_add/vector_add_updated.exe 01_vector_add/vector_add_updated.cu  
-```
+## Key concepts
 
-compile vector_add_performance_showcase.cu with:
-```bash 
-nvcc -allow-unsupported-compiler -arch=sm_86 -O3 -std=c++17 -Xcompiler "/Zc:preprocessor" -o vector_add_performance_showcase.exe vector_add_performance_showcase.cu
-```
+**Scalar:** One float per CPU clock cycle. Compiler auto-vectorisation
+disabled to isolate the baseline.
+
+**SIMD AVX2:** `_mm256_add_ps` processes 256 bits = 8 × float32 per
+instruction. On a 3 GHz core with IPC=4, theoretical peak ~96 GFLOP/s.
+
+**CUDA:** The kernel launches `ceil(N/256)` blocks of 256 threads.
+All N additions execute concurrently (up to SM occupancy limits).
+Throughput is limited by global memory bandwidth (~500–900 GB/s on
+modern NVIDIA GPUs), not compute.
+
+## SIMD background
+
+The AVX2 intrinsics pattern here mirrors the IBM AltiVec/VSX
+equivalents used in a production SIMD migration:
+
+| Operation | AVX2 (x86) | AltiVec/VSX (ppc64le) |
+|-----------|-----------|----------------------|
+| Load 8 floats | `_mm256_loadu_ps` | `vec_ld` / `vec_xl` |
+| Add 8 floats | `_mm256_add_ps` | `vec_add` |
+| Store 8 floats | `_mm256_storeu_ps` | `vec_st` / `vec_xst` |
+| Width | 256-bit / 8 floats | 128-bit / 4 floats |
+
+The GPU generalises this to thousands of concurrent lanes.
